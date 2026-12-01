@@ -1,0 +1,35 @@
+# Proyek 6 — Sistem Instrumentasi Virtual (Versi Pemula)
+
+Project Java Maven untuk Apache NetBeans. Versi ini sengaja menggunakan sintaks dasar Java: `if-else`, `for`, array, `ArrayList`, konstruktor, inheritance, abstract class, dan interface.
+
+## Cara menjalankan
+1. Ekstrak ZIP.
+2. NetBeans → File → Open Project.
+3. Pilih folder yang berisi `pom.xml`.
+4. Pastikan JDK 17+.
+5. Klik kanan project → Run.
+
+## Fitur dasar
+- Generator sinus, kotak, segitiga.
+- Simulasi sampling ADC.
+- Filter low-pass dan high-pass sederhana.
+- Perhitungan RMS.
+- Amplitudo dan frekuensi gelombang dapat diubah dari menu 7 (ada pengecekan nilai harus > 0).
+- Perhitungan parameter sinyal: tegangan maksimum, minimum, peak to peak, rata-rata (DC), RMS, crest factor, dan periode.
+- Grafik teks sederhana.
+- Dua kanal probe.
+- Memasang dan melepas probe.
+
+## Pemetaan OOP
+- Abstraction: `BentukGelombang` (abstract class) dan `FilterSinyal` (interface).
+- Inheritance: tiga kelas gelombang mewarisi `BentukGelombang`.
+- Polymorphism: array `BentukGelombang[]` di menu 4.
+- Encapsulation: atribut kelas dibuat `private`.
+- Composition: `OsiloskopDigital` membuat `ModulADC` dan `TimebaseUnit`.
+- Aggregation: probe dibuat di `Main`, lalu dimasukkan ke `OsiloskopDigital`.
+- Setter pada `BentukGelombang` (`setAmplitudo`, `setFrekuensi`) menjaga nilai tetap valid.
+- `AnalisisSinyal` khusus menghitung parameter dari data sampel (satu kelas, satu tugas).
+- Association: `KanalProbe` menyimpan sumber gelombang dan filter.
+
+## Catatan akademik
+Ini simulator dasar untuk demonstrasi konsep PBO, bukan alat ukur fisik. Modul ADC disederhanakan sebagai pengambilan sampel tanpa model kuantisasi resolusi bit. Filter adalah model IIR sederhana untuk pembelajaran. Saat menampilkan sinyal, durasi tampilan otomatis diatur 1 periode gelombang (1/frekuensi) dengan 20 sampel, sehingga grafik tetap 1 gelombang penuh berapa pun frekuensinya. Nilai RMS gelombang segitiga hasil sampling sedikit berbeda dari rumus teori karena hanya 20 sampel. Untuk pengembangan berikutnya, dapat ditambahkan pengaturan sampling rate, resolusi ADC, dan frekuensi cutoff.

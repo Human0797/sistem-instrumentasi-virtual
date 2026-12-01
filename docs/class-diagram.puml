@@ -1,0 +1,49 @@
+@startuml
+abstract class BentukGelombang {
+  - amplitudo: double
+  - frekuensi: double
+  + setAmplitudo(amplitudo: double): void
+  + setFrekuensi(frekuensi: double): void
+  + getPeriode(): double
+  + hitungPeakToPeak(): double
+  + tampilkanParameterTeori(): void
+  + getNilai(waktu: double): double
+  + hitungRMS(): double
+  + getNama(): String
+}
+class GelombangSinus
+class GelombangKotak
+class GelombangSegitiga
+BentukGelombang <|-- GelombangSinus
+BentukGelombang <|-- GelombangKotak
+BentukGelombang <|-- GelombangSegitiga
+
+interface FilterSinyal
+class LowPassFilter
+class HighPassFilter
+FilterSinyal <|.. LowPassFilter
+FilterSinyal <|.. HighPassFilter
+
+class ModulADC
+class TimebaseUnit
+class KanalProbe
+class VisualizerTeks
+class AnalisisSinyal {
+  + hitungMaksimum(data: double[]): double
+  + hitungMinimum(data: double[]): double
+  + hitungPeakToPeak(data: double[]): double
+  + hitungRataRata(data: double[]): double
+  + hitungRMS(data: double[]): double
+  + hitungCrestFactor(data: double[]): double
+  + tampilkanParameter(data: double[]): void
+}
+class OsiloskopDigital
+
+OsiloskopDigital *-- ModulADC
+OsiloskopDigital *-- TimebaseUnit
+OsiloskopDigital o-- "0..*" KanalProbe
+OsiloskopDigital --> VisualizerTeks
+OsiloskopDigital --> AnalisisSinyal
+KanalProbe --> BentukGelombang
+KanalProbe --> FilterSinyal
+@enduml
