@@ -1,6 +1,8 @@
-# Proyek 6 — Sistem Instrumentasi Virtual (Versi Pemula)
+# Proyek 6 — Sistem Instrumentasi Virtual 
 
-Project Java Maven untuk Apache NetBeans. Versi ini sengaja menggunakan sintaks dasar Java: `if-else`, `for`, array, `ArrayList`, konstruktor, inheritance, abstract class, dan interface.
+Sistem Instrumentasi Virtual (Proyek 6, Tugas Besar PBO) berbasis terminal.
+Simulasi osiloskop digital sederhana yang menampilkan sinyal, filter, dan
+parameter sinyal sebagai teks di CLI.
 
 ## Cara menjalankan (W/Neatbeans)
 1. Ekstrak ZIP.
@@ -37,5 +39,14 @@ Project Java Maven untuk Apache NetBeans. Versi ini sengaja menggunakan sintaks 
 - `AnalisisSinyal` khusus menghitung parameter dari data sampel (satu kelas, satu tugas).
 - Association: `KanalProbe` menyimpan sumber gelombang dan filter.
 
-## Catatan akademik
+## Catatan
 Ini simulator dasar untuk demonstrasi konsep PBO, bukan alat ukur fisik. Modul ADC disederhanakan sebagai pengambilan sampel tanpa model kuantisasi resolusi bit. Filter adalah model IIR sederhana untuk pembelajaran. Saat menampilkan sinyal, durasi tampilan otomatis diatur 1 periode gelombang (1/frekuensi) dengan 20 sampel, sehingga grafik tetap 1 gelombang penuh berapa pun frekuensinya. Nilai RMS gelombang segitiga hasil sampling sedikit berbeda dari rumus teori karena hanya 20 sampel. Untuk pengembangan berikutnya, dapat ditambahkan pengaturan sampling rate, resolusi ADC, dan frekuensi cutoff.
+
+## Developer
+Nama anggota kelompok:
+
+1. Nurmazidah | H1H025007
+2. Bhanu Rouf Setyawan | H1H025011
+3. Rizki Rio Chandrawintana | H1H025031
+<br>
+Mata kuliah TK243004 - Pemrograman Berorientasi Objek, Teknik Komputer, Universitas Jenderal Soedirman.
