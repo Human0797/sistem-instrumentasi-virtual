@@ -2,12 +2,18 @@
 
 Project Java Maven untuk Apache NetBeans. Versi ini sengaja menggunakan sintaks dasar Java: `if-else`, `for`, array, `ArrayList`, konstruktor, inheritance, abstract class, dan interface.
 
-## Cara menjalankan
+## Cara menjalankan (W/Neatbeans)
 1. Ekstrak ZIP.
 2. NetBeans → File → Open Project.
 3. Pilih folder yang berisi `pom.xml`.
 4. Pastikan JDK 17+.
 5. Klik kanan project → Run.
+
+## Cara menjalankan (tanpa NetBeans)
+1. Pasang Java JDK/JRE versi 17 atau lebih baru.
+2. Unduh file .jar dari halaman Releases.
+3. Buka terminal di folder file tersebut, lalu jalankan:
+   java -jar proyek6-instrumentasi-sederhana-1.0.jar
 
 ## Fitur dasar
 - Generator sinus, kotak, segitiga.
