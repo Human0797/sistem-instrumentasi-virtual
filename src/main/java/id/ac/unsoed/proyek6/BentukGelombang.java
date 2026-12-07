@@ -18,7 +18,7 @@ public abstract class BentukGelombang {
         return frekuensi;
     }
 
-    // Setter: nilai boleh diubah, tapi harus lewat pengecekan dulu (enkapsulasi).
+    // Setter: nilai boleh diubah, tapi harus lewat pengecekan dulu
     public void setAmplitudo(double amplitudo) {
         if (amplitudo <= 0) {
             throw new IllegalArgumentException("Amplitudo harus lebih dari 0.");
@@ -33,7 +33,7 @@ public abstract class BentukGelombang {
         this.frekuensi = frekuensi;
     }
 
-    // Periode = waktu satu gelombang penuh = 1 / frekuensi
+    // Periode = waktu satu gelombang penuh = 1/frekuensi
     public double getPeriode() {
         return 1.0 / frekuensi;
     }
@@ -43,8 +43,6 @@ public abstract class BentukGelombang {
         return 2 * amplitudo;
     }
 
-    // Menampilkan parameter berdasarkan rumus (teori).
-    // hitungRMS() dan getNama() dipilih otomatis sesuai jenis gelombangnya (polimorfisme).
     public void tampilkanParameterTeori() {
         System.out.println("Parameter teori gelombang " + getNama() + ":");
         System.out.printf("  Frekuensi       : %.2f Hz%n", frekuensi);
@@ -53,8 +51,7 @@ public abstract class BentukGelombang {
         System.out.printf("  Peak to peak    : %.2f V%n", hitungPeakToPeak());
         System.out.printf("  RMS             : %.3f V%n", hitungRMS());
     }
-
-    // Setiap gelombang punya rumus nilai yang beda.
+    
     public abstract double getNilai(double waktu);
     public abstract double hitungRMS();
     public abstract String getNama();

@@ -1,8 +1,8 @@
 package id.ac.unsoed.proyek6;
 
 /*
- * Menghitung parameter sinyal dari data sampel (hasil ADC).
- * Semua method menerima array data, lalu mengembalikan satu angka.
+ * Menghitung parameter sinyal dari data sampel (hasilnya bentuk ADC).
+ * Semua metod menerima array data, lalu mengembalikan satu angka.
  */
 public class AnalisisSinyal {
 
@@ -32,7 +32,7 @@ public class AnalisisSinyal {
         return minimum;
     }
 
-    // Peak to peak = nilai tertinggi - nilai terendah
+    // Peak t peak = nilai tinggi - nilai terendah
     public double hitungPeakToPeak(double[] data) {
         return hitungMaksimum(data) - hitungMinimum(data);
     }
@@ -47,7 +47,6 @@ public class AnalisisSinyal {
 
         double rataRata = total / data.length;
 
-        // Angka yang sangat kecil dianggap 0
         if (Math.abs(rataRata) < 0.000000001) {
             rataRata = 0;
         }
@@ -55,7 +54,7 @@ public class AnalisisSinyal {
         return rataRata;
     }
 
-    // RMS = akar dari rata-rata kuadrat
+    // RMS
     public double hitungRMS(double[] data) {
         double total = 0;
 
